@@ -1,1 +1,13 @@
-# llm_tips
+ | 目的 | ClaudeCode | ClaudeCodeの場所/形式 | Kiroの近い概念 | Kiroの場所/形式 | 補足 | 
+ | --- | --- | --- | --- | --- | --- | 
+ | 常時適用のルール・開発方針 | `rules/` | `rules/*.md` | Steering | ワークスペース:`.kiro/steering/*.md`/グローバル:`~/.kiro/steering/*.md` | KiroのSteeringは常時文脈として読み込ませる中核。WorkspaceがGlobalより優先されます。 | 
+ | プロジェクト概要・技術スタック・構造の共有 | `contexts/`や`skills/`に分散 | `contexts/*.md`,`skills/*.md` | FoundationalSteering | `.kiro/steering/product.md`,`tech.md`,`structure.md` | Kiroはこの3ファイルを土台として自動生成できます。 | 
+ | 作業モード切替（開発/調査/レビュー） | `contexts/` | `contexts/dev.md`,`research.md`,`review.md` | SteeringのmanualinclusionまたはCustomAgent | Steering:`.kiro/steering/*.md`に`inclusion:manual`、Agent:`.kiro/agents/*.json`/`~/.kiro/agents/*.json` | Kiroに`contexts/`そのものはなく、必要時だけ差し込むSteeringか、役割ごとにAgentを分けるのが近いです。 | 
+ | 専門エージェント定義 | `agents/` | `agents/*.md`（frontmatterで`name`,`descrption`,`tools`,`model`など） | CustomAgents | `.kiro/agents/*.json`/`~/.kiro/agents/*.json` | KiroのAgentはJSON定義。`name`,`description`,`prompt`,`mcpServers`などを持てます。ファイル名からAgent名も解決されます。 | 
+ | スラッシュコマンド | `commands/` | `commands/*.md` | ManualHookまたはmanualSteering | HookはUI定義、Steeringはfrontmatterで`inclusion:manual` | Kiroでは`/`メニューに、ManualHookとmanualSteeringが出ます。 | 
+ | ワークフロー・ノウハウ集 | `skills/` | `skills/*.md`,`skills/**/SKILL.md`,`config.json`,`.sh`など | Steering/Agentprompt/Specs | Steering:`.kiro/steering/*.md`、Agent:`.kiro/agents/*.json`、SpecsはKiro管理ファイル | ClaudeCodeのSkillは「知識+手順+補助スクリプト」のまとまり。KiroはそれをSteering、Agent、Specに分けて表現する感じです。 | 
+ | イベント駆動の自動処理 | `hooks/hooks.json` | `hooks/hooks.json` | Hooks | IDEではHook機能として管理、CLIではAgentconfiguration内で定義 | ClaudeCodeは`hooks.json`にイベント別定義。KiroIDEはファイル保存・削除・手動・promptsubmit・agentstop・pre/posttool・pre/postspectaskなどをHook化できます。CLIではAgentconfigにhooksを持たせます。 | 
+ | MCPサーバー設定 | `mcp-configs/` | 設定集（記事ベース） | MCPconfiguration | IDE/Project:`.kiro/settings/mcp.json`、Global:`~/.kiro/settings/mcp.json` | KiroのMCPはJSONで`mcpServers`を定義し、`command/args/env`や`url/headers`、`autoApprove`、`disabledTools`を持てます。 | 
+ | 実装計画・要件・タスク管理 | `commands/plan.md`や`agents/planner.md`などで表現 | Markdownワークフロー | Specs | `requirements.md`/`bugfix.md`,`design.md`,`tasks.md` | KiroはSpecを一次機能として持ち、要件→設計→タスクの3段階で管理します。ClaudeCodeはこの部分がファイル群の組み合わせです。 | 
+ | CLI/アプリ全体の基本設定 | 記事内では明示的でない | - | CLISettings | macOS:`~/.kiro/settings.json`、Linux:`~/.config/kiro/settings.json` | Kiroはモデル既定値、通知、知識ベース、thinking、delegate、MCPtimeoutなどをここで持てます。 | 
+ | 再利用可能な長文指示 | `skills/*.md`や`rules/*.md` | Markdown | Prompts/`file://`prompt | `.kiro/prompts/`、またはAgentconfigの`prompt:"file://..."` | KiroはAgentpromptを外部Markdownに分離できます。 | 
